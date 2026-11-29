@@ -4,196 +4,254 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>עופר מרסיאנו</title>
-<meta name="description" content="עופר מרסיאנו - בקרוב">
+<meta name="description" content="עופר מרסיאנו - מוזיקאי יוצר. תוכנית עבודה להגשמת חלום.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <style>
-  @font-face {
-    font-family: 'Mixtape';
-    src: url('assets/fonts/mixtape-regular-fm.otf') format('opentype');
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'OHYael';
-    src: url('assets/fonts/OHYaelLeibushor2.0-Regular.woff2') format('woff2');
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Assistant';
-    src: url('assets/fonts/Assistant-VariableFont.ttf') format('truetype');
-    font-weight: 400 700;
-    font-display: swap;
-  }
+  @font-face { font-family: 'Mixtape'; src: url('assets/fonts/mixtape-regular-fm.otf') format('opentype'); font-display: swap; }
+  @font-face { font-family: 'OHYael'; src: url('assets/fonts/OHYaelLeibushor2.0-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Assistant'; src: url('assets/fonts/Assistant-VariableFont.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
 
-  :root {
-    --cream: #E1D5C7;
-    --umber: #7A5541;
-    --charcoal: #2B2219;
-    --wheat: #E4C285;
-    --ink: #1A1A1A;
-    --logo-color: var(--umber);
-    --headline-color: var(--umber);
-    --bg: var(--cream);
-    --caption-color: var(--umber);
+  :root{
+    --cream: #E1D5C7; --umber: #7A5541; --charcoal: #2B2219; --wheat: #E4C285;
+    --amber: #FFB000; --amber-soft: #FFCE85; --ink: #1A1A1A;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --bg: var(--cream); --surface: #ffffff9c; --text: var(--ink);
+    --text-muted: #5b4a3d; --border: #c9b7a3; --nav-bg: rgba(225,213,199,0.82);
+    --accent-text: var(--umber);
   }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: var(--charcoal);
-      --headline-color: var(--wheat);
-      --logo-color: var(--cream);
-      --caption-color: var(--wheat);
+  :root[data-theme="dark"]{
+    --bg: var(--charcoal); --surface: #3a2f23cc; --text: var(--cream);
+    --text-muted: #cbb8a4; --border: #5a4635; --nav-bg: rgba(43,34,25,0.85); --accent-text: var(--wheat);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: var(--charcoal); --surface: #3a2f23cc; --text: var(--cream);
+      --text-muted: #cbb8a4; --border: #5a4635; --nav-bg: rgba(43,34,25,0.85); --accent-text: var(--wheat);
     }
   }
-  :root[data-theme="dark"] {
-    --bg: var(--charcoal);
-    --headline-color: var(--wheat);
-    --logo-color: var(--cream);
-    --caption-color: var(--wheat);
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg); color: var(--text);
+    font-family: 'Assistant', system-ui, sans-serif;
+    direction: rtl; line-height: 1.65; overflow-x: hidden;
   }
-  :root[data-theme="light"] {
-    --bg: var(--cream);
-    --headline-color: var(--umber);
-    --logo-color: var(--umber);
-    --caption-color: var(--umber);
+  h1,h2,h3{ text-wrap: balance; margin: 0; }
+  a{ color: inherit; }
+  img{ max-width:100%; display:block; }
+
+  nav{
+    position: sticky; top:0; z-index: 40;
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 14px 6vw; background: var(--nav-bg); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-mark{ display:inline-block; line-height:0; }
+  .logo-mark svg{ display:block; height:100%; width:auto; }
+  .logo-mark--nav{ height: 30px; color: var(--umber); }
+  .logo-mark--footer{ height: 44px; color: var(--umber); }
+  @media (prefers-color-scheme: dark){ .logo-mark--nav, .logo-mark--footer{ color: var(--wheat); } }
+  :root[data-theme="dark"] .logo-mark--nav, :root[data-theme="dark"] .logo-mark--footer{ color: var(--wheat); }
+  :root[data-theme="light"] .logo-mark--nav, :root[data-theme="light"] .logo-mark--footer{ color: var(--umber); }
+  nav ul{ list-style:none; display:flex; gap: clamp(14px,3vw,32px); margin:0; padding:0; font-size: 0.95rem; font-weight: 600; }
+  nav ul a{ text-decoration:none; opacity:.85; transition: opacity .15s; }
+  nav ul a:hover{ opacity:1; color: var(--accent-text); }
+
+  section{ padding: clamp(48px,8vw,96px) 6vw; }
+
+  /* HERO */
+  .hero{ position: relative; min-height: min(94dvh, 860px); padding: 0; overflow:hidden; }
+  .hero img{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover; object-position: left center; }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(20,14,8,.08) 0%, rgba(20,14,8,.12) 55%, rgba(20,14,8,.58) 100%);
+  }
+  .hero-logo-corner{ position:absolute; z-index:2; right: 6vw; bottom: 26px; filter: drop-shadow(0 4px 14px rgba(0,0,0,.4)); }
+  .hero-logo-corner svg{ width: clamp(220px, 26vw, 440px); height:auto; display:block; color:#F8F1E6; }
+  .hero-icons{ position: absolute; z-index: 2; left: 6vw; bottom: 26px; display:flex; flex-direction:column; gap:10px; }
+  .icon-row{ display:flex; gap:16px; }
+  .icon-link{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:40px; height:40px; border-radius:999px;
+    color:#F4ECE0; transition: background 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .icon-link svg{ width:20px; height:20px; fill:currentColor; display:block; }
+  @media (hover: hover) and (pointer: fine){ .icon-link:hover{ background: rgba(244,236,224,.18); } }
+  .icon-link:active{ transform: scale(0.92); }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--amber); color: #241a0d;
+    font-weight: 700; font-size: 1rem; padding: 13px 26px; border-radius: 999px;
+    text-decoration:none; border: none; cursor:pointer;
+    transition: transform 160ms var(--ease-out), background 160ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine){ .btn:hover{ background: var(--amber-soft); transform: translateY(-1px); } }
+  .btn:active{ transform: scale(0.97); }
+
+  /* LATEST RELEASE STRIP */
+  .release{ background: var(--amber); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: 20px; padding: 3px 6vw; }
+  .release-title-row{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .release h3{
+    font-family:'Mixtape','Assistant',sans-serif; font-size: clamp(2.2rem, 4.2vw, 3.4rem); font-weight:400; color: #241a0d;
+    transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+  }
+  .release h3.fade-out{ opacity:0; transform: translateY(6px); }
+  .platforms{ display:flex; align-items:center; gap:10px; flex-wrap:nowrap; overflow-x:auto; max-width:100%; }
+  .platforms-note{ font-family:'OHYael','Assistant',cursive; font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing:.01em; color:#4a3414; margin-left: 14px; }
+  .chip{
+    border:1.5px solid rgba(36,26,13,.35); border-radius: 999px;
+    padding: 9px 18px; font-size:.92rem; font-weight:600;
+    text-decoration:none; color: #241a0d; white-space:nowrap; flex-shrink:0;
+    transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine){ .chip:hover{ border-color: #241a0d; background: rgba(36,26,13,.1); } }
+  .chip:active{ transform: scale(0.97); }
+
+  /* MUSIC SECTION */
+  #music-full{ position:relative; overflow:hidden; }
+  .music-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .music-bg-overlay{ position:absolute; inset:0; background: var(--bg); opacity:.82; }
+  .section-title{ position:relative; z-index:2; font-family:'Mixtape','Assistant',sans-serif; font-size: clamp(1.8rem,3vw,2.6rem); color: var(--accent-text); text-align:center; margin-bottom: 36px; }
+  .song-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px; max-width: 1100px; margin: 0 auto;
+  }
+  .song-card{ background: var(--surface); border-radius: 16px; padding: 18px; }
+  .song-embed{ position:relative; width:100%; padding-top:56.25%; border-radius:10px; overflow:hidden; background:#000; }
+  .song-embed iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .song-embed-link{
+    position:absolute; z-index:2; left:8px; bottom:8px;
+    display:inline-flex; align-items:center; gap:5px;
+    background: rgba(0,0,0,.65); color:#fff; font-size:.72rem; font-weight:600;
+    padding:5px 10px; border-radius:999px; text-decoration:none;
+  }
+  .song-card h3{ font-family:'Mixtape','Assistant',sans-serif; font-size:1.3rem; font-weight:400; color: var(--accent-text); margin: 14px 0 12px; }
+  .song-links{ display:flex; gap:6px; flex-wrap:nowrap; overflow-x:auto; }
+  .song-links .chip{ border-color: var(--border); color: var(--text); padding:7px 12px; font-size:.78rem; white-space:nowrap; flex-shrink:0; }
+  @media (hover: hover) and (pointer: fine){ .song-links .chip:hover{ border-color: var(--accent-text); background: rgba(122,85,65,.08); } }
+
+  /* ABOUT */
+  .about{
+    position: relative; min-height: min(90vh, 820px);
+    display:flex; align-items:center; justify-content:flex-start;
+    padding: clamp(32px,6vw,72px) 6vw; overflow:hidden;
+  }
+  .about-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: 18% 42%; }
+  .about-card{
+    position:relative; z-index:2;
+    background: rgba(230,220,206,.94);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    padding: clamp(28px,4vw,52px);
+    max-width: 680px;
+    box-shadow: 0 24px 60px rgba(43,34,25,.35);
+  }
+  .about-card h2{ font-family:'Mixtape','Assistant',sans-serif; font-size: clamp(1.7rem,3.2vw,2.3rem); color: var(--umber); margin-bottom: 20px; }
+  .about-card p{ font-size: 1.05rem; line-height:1.75; color: var(--umber); margin: 0 0 16px; }
+  .about-card .pull{
+    font-family:'OHYael','Assistant',cursive; color: var(--umber);
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height:1.25;
+    white-space: nowrap; margin: 6px 0 38px;
   }
 
-  * { box-sizing: border-box; }
+  /* FOOTER */
+  footer{ padding: 44px 6vw 100px; display:flex; flex-direction:column; align-items:center; gap:18px; border-top: 1px solid var(--border); }
+  .contact-row{ display:flex; gap: clamp(16px,3vw,36px); flex-wrap:wrap; justify-content:center; font-size:.95rem; color: var(--text-muted); }
+  .contact-row a{ text-decoration:none; }
+  .contact-row a:hover{ color: var(--accent-text); }
+  .note{ font-size: .8rem; color: var(--text-muted); opacity:.75; max-width: 46ch; text-align:center; }
 
-  html, body {
-    height: 100%;
+  @media (max-width: 760px){
+    nav ul{ gap: 14px; font-size: .85rem; }
+    .hero img{ object-position: 32% center; }
+    .hero-logo-corner{ right:auto; left:50%; top: auto; bottom: 76px; transform: translateX(-50%); }
+    .hero-logo-corner svg{ width: 260px; }
+    .hero-icons{ left:50%; right:auto; bottom: 22px; transform: translateX(-50%); }
+    .icon-row{ gap: 10px; justify-content:center; }
+    .icon-link{ width: 34px; height: 34px; }
+    .icon-link svg{ width: 17px; height: 17px; }
+    .about-bg{ object-position: 95% 30%; }
+    .release{ padding: 10px 4vw; }
+    .release-title-row{ gap: 10px; }
+    .platforms-note{ margin-left: 0; }
+    .about-card{ max-width: 100%; }
+    .about-card .pull{ white-space: normal; font-size: clamp(1.4rem, 6vw, 1.9rem); }
+    .song-grid{ grid-template-columns: 1fr; }
+    .cookie-banner{ flex-direction: column; align-items: stretch; text-align:center; }
+    body.cookie-open .a11y-toggle{ bottom: 150px; }
+  }
+  @media (max-width: 420px){
+    .hero-logo-corner svg{ width: 200px; }
+    .release h3{ font-size: 1.7rem; }
   }
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(28px, 5vh, 56px);
-    padding: 8vh 6vw;
-    background: var(--bg);
-    font-family: 'Assistant', sans-serif;
+  @media (prefers-reduced-motion: reduce){
+    .btn:hover, .chip:hover{ transform: none; }
+    .btn, .chip{ transition-duration: 1ms; }
+    .release h3.fade-out{ transform: none; }
   }
 
-  .logo {
-    height: clamp(36px, 6vw, 56px);
-    width: auto;
-    color: var(--logo-color);
+  /* ACCESSIBILITY WIDGET */
+  html{ font-size: calc(16px * var(--a11y-scale, 1)); }
+  body.a11y-contrast{ background:#000 !important; color:#fff !important; }
+  body.a11y-contrast *{ background-color:#000 !important; color:#fff !important; border-color:#fff !important; }
+  body.a11y-contrast img, body.a11y-contrast iframe{ filter: grayscale(1) contrast(1.2); }
+  body.a11y-no-motion *{ transition:none !important; animation:none !important; }
+  .a11y-toggle{
+    position: fixed; left: 18px; bottom: 18px; z-index: 60;
+    width: 48px; height: 48px; border-radius: 999px;
+    background: var(--umber); color: #fff; border:none; cursor:pointer;
+    font-size: 1.3rem; font-weight:700; box-shadow: 0 6px 18px rgba(0,0,0,.35);
+    display:flex; align-items:center; justify-content:center;
   }
+  .a11y-panel{
+    position: fixed; left: 18px; bottom: 76px; z-index: 60;
+    background: var(--bg); color: var(--text); border:1px solid var(--border);
+    border-radius: 14px; padding: 16px; width: 220px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    display:none; flex-direction:column; gap:10px;
+  }
+  .a11y-panel.open{ display:flex; }
+  .a11y-panel button{
+    font-family:'Assistant',sans-serif; font-size:.95rem; font-weight:600;
+    background: var(--surface); color: var(--text); border:1px solid var(--border);
+    border-radius:8px; padding:8px 10px; cursor:pointer; text-align:right;
+  }
+  .a11y-row{ display:flex; gap:8px; }
+  .a11y-row button{ flex:1; }
 
-  .quote {
-    font-family: 'OHYael', cursive;
-    color: var(--headline-color);
-    font-size: clamp(1.4rem, 3.6vw, 2.2rem);
-    line-height: 1.5;
-    text-align: center;
+  .cookie-banner{
+    position: fixed; left:0; right:0; bottom:0; z-index: 70;
+    background: var(--charcoal); color: var(--cream);
+    padding: 16px 6vw; display:none;
+    align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    box-shadow: 0 -6px 20px rgba(0,0,0,.3);
   }
-
-  .quote span {
-    display: block;
-    white-space: nowrap;
+  .cookie-banner.show{ display:flex; }
+  .cookie-banner p{ margin:0; font-size:.9rem; max-width: 640px; }
+  .cookie-banner a{ text-decoration:underline; color:var(--wheat); }
+  .cookie-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+  .cookie-actions button{
+    font-family:'Assistant',sans-serif; font-weight:700; font-size:.85rem;
+    border-radius:999px; padding:9px 18px; cursor:pointer; border:1.5px solid transparent;
   }
-
-  .quote span:nth-child(1) {
-    font-size: 1.1em;
-  }
-
-  .quote span:nth-child(2) {
-    font-size: 0.9em;
-    opacity: 0.75;
-  }
-
-  .quote span:nth-child(3) {
-    font-size: 1.9em;
-    margin-top: 0.15em;
-  }
-
-  .divider {
-    width: 64px;
-    height: 2px;
-    background: var(--wheat);
-    border: none;
-    margin: 0;
-  }
-
-  .soon {
-    font-family: 'Mixtape', sans-serif;
-    color: var(--headline-color);
-    font-size: clamp(3rem, 11vw, 6rem);
-    line-height: 1;
-    letter-spacing: 0.01em;
-  }
-
-  .socials {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: clamp(14px, 3vw, 22px);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .socials a {
-    display: block;
-    line-height: 0;
-    color: var(--logo-color);
-    opacity: 0.85;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-  }
-
-  .socials a:hover,
-  .socials a:focus-visible {
-    opacity: 1;
-    transform: translateY(-2px);
-  }
-
-  .socials a:focus-visible {
-    outline: 2px solid var(--wheat);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-
-  .socials svg {
-    height: clamp(22px, 3.6vw, 28px);
-    width: clamp(22px, 3.6vw, 28px);
-    display: block;
-    fill: currentColor;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .logo,
-    .divider,
-    .soon,
-    .socials {
-      animation: rise 0.9s ease both;
-    }
-    .quote span {
-      animation: rise 0.7s ease both;
-    }
-    .logo { animation-delay: 0s; }
-    .quote span:nth-child(1) { animation-delay: 0.15s; }
-    .quote span:nth-child(2) { animation-delay: 0.3s; }
-    .quote span:nth-child(3) { animation-delay: 0.45s; }
-    .divider { animation-delay: 0.65s; }
-    .soon { animation-delay: 0.75s; }
-    .socials { animation-delay: 0.9s; }
-    .socials a { transition: opacity 0.15s ease, transform 0.15s ease; }
-  }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  #cookieAccept{ background: var(--amber); color:#241a0d; border-color:var(--amber); }
+  #cookieDecline{ background:transparent; color:var(--cream); border-color: rgba(225,213,199,.5); }
 </style>
 </head>
 <body>
-  <svg class="logo" role="img" aria-label="עופר מרסיאנו" viewBox="0 0 3172.000000 851.000000" preserveAspectRatio="xMidYMid meet">
-<g transform="translate(0.000000,851.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+
+<nav>
+  <span class="logo-mark logo-mark--nav" role="img" aria-label="עופר מרסיאנו"><svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ viewBox="0 0 3172.000000 851.000000"
+ preserveAspectRatio="xMidYMid meet">
+<g transform="translate(0.000000,851.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
 <path d="M29344 8498 c-53 -25 -84 -136 -84 -303 l0 -102 93 -81 c108 -92 225
 -228 310 -357 72 -110 197 -362 197 -396 0 -33 -23 -53 -145 -124 -438 -256
 -881 -609 -1157 -923 -574 -652 -795 -1343 -653 -2047 149 -740 739 -1368
@@ -276,25 +334,416 @@ c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
 68 166 170 218 71 36 131 53 242 70 242 36 414 180 378 315 -11 40 -58 103
 -89 119 -27 14 -122 19 -201 11z"/>
 </g>
-</svg>
-
-  <p class="quote">
-    <span>כל הזמן אנחנו מנסים</span>
-    <span>להיות יותר טובים במשהו</span>
-    <span>להגשים חלומות</span>
-  </p>
-
-  <hr class="divider">
-
-  <h1 class="soon">בקרוב...</h1>
-
-  <ul class="socials">
-    <li><a href="https://open.spotify.com/artist/6phejy5FfONBTxlSwClWrh" target="_blank" rel="noopener" aria-label="ספוטיפיי"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a></li>
-    <li><a href="https://music.apple.com/il/artist/ofer-marciano/1840138589" target="_blank" rel="noopener" aria-label="אפל מיוזיק"><svg viewBox="0 0 24 24"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></svg></a></li>
-    <li><a href="https://www.youtube.com/@OferMarciano" target="_blank" rel="noopener" aria-label="יוטיוב"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
-    <li><a href="https://www.instagram.com/ofermarciano" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
-    <li><a href="https://www.tiktok.com/@ofer.marciano" target="_blank" rel="noopener" aria-label="טיקטוק"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
-    <li><a href="https://facebook.com/OferMusic" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
+</svg></span>
+  <ul>
+    <li><a href="#music-full">מוזיקה</a></li>
+    <li><a href="#about">אודות</a></li>
   </ul>
+</nav>
+
+<header class="hero">
+  <img
+    src="assets/img/hero-1200.jpg"
+    srcset="assets/img/hero-640.jpg 640w, assets/img/hero-1200.jpg 1200w, assets/img/hero-2200.jpg 2200w"
+    sizes="100vw"
+    alt="עופר מרסיאנו מנגן גיטרה בשדה, לצד שולחן עבודה">
+  <div class="hero-logo-corner" role="img" aria-label="עופר מרסיאנו"><svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ viewBox="0 0 3172.000000 851.000000"
+ preserveAspectRatio="xMidYMid meet">
+<g transform="translate(0.000000,851.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M29344 8498 c-53 -25 -84 -136 -84 -303 l0 -102 93 -81 c108 -92 225
+-228 310 -357 72 -110 197 -362 197 -396 0 -33 -23 -53 -145 -124 -438 -256
+-881 -609 -1157 -923 -574 -652 -795 -1343 -653 -2047 149 -740 739 -1368
+1400 -1490 126 -24 367 -16 480 15 176 48 326 138 465 279 277 279 441 690
+515 1291 23 182 31 727 16 972 -34 515 -124 1113 -257 1692 -19 83 -34 161
+-34 176 0 32 19 60 89 133 162 168 445 319 999 532 73 28 126 54 132 65 16 31
+11 59 -15 85 -23 24 -30 25 -147 25 -177 0 -206 -9 -703 -220 -402 -171 -512
+-208 -550 -187 -13 7 -50 53 -83 102 -163 243 -648 798 -742 849 -50 27 -90
+32 -126 14z m696 -1683 c41 -21 65 -68 93 -180 142 -568 223 -1474 187 -2085
+-45 -756 -216 -1208 -519 -1374 -165 -89 -403 -73 -648 44 -199 95 -317 175
+-447 306 -236 238 -358 558 -358 939 1 226 33 415 113 663 123 377 351 765
+613 1040 102 107 371 354 486 445 224 179 389 249 480 202z M18740 8178 c-82
+-42 -62 12 -350 -943 -476 -1578 -673 -2155 -880 -2580 -118 -242 -197 -353
+-280 -390 -35 -16 -46 -16 -81 -6 -123 37 -193 178 -258 519 -28 146 -135 519
+-202 703 -109 301 -226 519 -307 574 -53 36 -102 34 -142 -6 -44 -44 -63 -87
+-124 -272 -129 -391 -264 -676 -462 -979 -133 -201 -277 -377 -399 -487 -33
+-29 -68 -65 -77 -80 -54 -81 25 -201 143 -217 105 -14 202 50 435 287 170 174
+230 248 361 439 108 159 154 215 195 236 27 14 32 14 54 0 50 -33 85 -144 124
+-384 62 -394 233 -729 420 -828 51 -27 64 -29 160 -29 90 0 114 4 166 26 209
+88 466 350 707 719 510 784 975 2023 1087 2897 38 295 35 603 -6 702 -19 46
+-60 90 -101 107 -50 22 -132 18 -183 -8z M7535 8120 c-412 -63 -699 -377 -794
+-871 -61 -318 -91 -762 -91 -1369 0 -635 40 -1394 95 -1824 18 -133 40 -175
+109 -201 84 -32 163 -9 212 63 74 108 89 613 49 1587 -25 594 -18 1173 16
+1429 35 267 197 549 373 651 23 13 73 34 111 47 106 35 308 33 500 -6 83 -16
+190 -30 262 -33 l122 -6 7 28 c11 45 -14 129 -56 188 -147 204 -607 364 -915
+317z M24661 8084 c-163 -44 -281 -170 -281 -302 0 -81 36 -135 112 -167 54
+-22 198 -19 320 6 150 31 200 16 304 -93 453 -472 669 -1831 459 -2885 -62
+-309 -158 -556 -294 -755 -166 -243 -357 -421 -554 -513 -197 -93 -388 -88
+-562 15 -58 35 -225 191 -225 212 0 5 44 54 98 107 240 238 507 634 667 991
+254 565 300 1039 134 1377 -76 154 -196 269 -329 315 -56 20 -84 23 -205 23
+-121 -1 -154 -5 -238 -28 -305 -84 -631 -279 -858 -513 -164 -170 -260 -354
+-315 -604 -16 -70 -19 -126 -19 -315 1 -210 3 -241 28 -355 77 -365 226 -687
+471 -1025 7 -9 -15 -51 -72 -139 l-81 -125 26 -21 c35 -27 68 -25 158 11 112
+44 149 42 244 -17 275 -171 332 -202 431 -237 361 -127 589 -133 814 -20 152
+76 391 263 529 414 265 288 470 682 580 1114 88 342 117 581 124 997 9 543
+-26 853 -142 1253 -135 465 -372 882 -612 1077 -193 157 -352 219 -561 217
+-53 0 -121 -7 -151 -15z m-169 -2140 c57 -19 123 -74 149 -125 25 -50 38 -152
+39 -299 0 -210 -32 -378 -111 -575 -81 -201 -351 -645 -469 -769 -116 -121
+-269 -243 -327 -261 -18 -5 -34 4 -79 47 -152 143 -289 380 -343 593 -70 278
+-43 476 99 724 218 381 533 635 845 684 48 8 148 -2 197 -19z M27952 7295
+c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
+7 c162 37 322 290 494 779 73 207 136 412 310 1015 258 894 346 1158 479 1436
+97 200 150 275 334 474 146 157 177 251 112 335 -29 40 -43 41 -143 20z M5505
+7065 c-155 -55 -196 -339 -129 -910 8 -71 37 -285 64 -475 68 -480 74 -557 60
+-737 -31 -403 -71 -706 -135 -1030 -355 -1773 -1268 -3096 -2335 -3387 -301
+-82 -633 -77 -944 14 -564 164 -1110 598 -1643 1305 -95 126 -327 468 -411
+606 l-32 54 6 -40 c83 -535 375 -1087 816 -1541 461 -474 1036 -793 1613 -895
+188 -33 516 -34 690 -1 237 45 465 137 666 270 124 82 294 226 364 309 28 32
+133 143 235 248 301 309 505 569 697 890 465 775 730 1654 830 2750 24 273 25
+1036 0 1325 -32 374 -88 776 -155 1110 l-17 85 -55 27 c-70 34 -133 42 -185
+23z M3875 6825 c-49 -17 -75 -49 -120 -141 -76 -156 -105 -366 -85 -629 18
+-250 54 -450 170 -960 103 -451 129 -589 145 -780 8 -90 25 -127 71 -156 63
+-38 170 -13 206 49 29 50 43 178 42 402 -1 246 -8 314 -89 780 -75 435 -85
+525 -85 790 0 467 -46 634 -180 654 -20 3 -53 -1 -75 -9z M13380 6824 c-61
+-12 -162 -50 -250 -95 -203 -104 -276 -216 -199 -304 64 -73 109 -80 264 -39
+129 34 312 38 420 10 452 -118 771 -618 827 -1299 15 -179 1 -390 -36 -569
+-25 -117 -24 -145 3 -196 19 -36 74 -62 132 -62 51 0 55 2 103 53 159 166 247
+519 217 867 -59 659 -423 1283 -894 1531 -147 76 -244 101 -417 104 -80 2
+-156 1 -170 -1z M11175 6309 c-201 -19 -328 -119 -355 -280 -13 -76 -9 -119
+15 -156 24 -35 91 -31 190 12 44 19 94 35 112 35 104 0 346 -78 543 -176 436
+-217 718 -510 801 -832 72 -282 -86 -550 -381 -647 -160 -54 -380 2 -613 154
+-100 66 -245 206 -304 294 -115 174 -157 372 -117 565 19 95 37 136 103 236
+28 44 54 90 57 103 24 94 -90 131 -296 98 -148 -24 -180 -14 -252 73 -18 22
+-28 45 -28 67 0 28 9 41 61 86 l62 53 -57 52 c-110 100 -275 160 -361 132 -36
+-12 -44 -21 -77 -88 -20 -41 -37 -80 -37 -87 -1 -6 85 -118 190 -248 l191
+-237 -12 -123 c-48 -505 206 -960 732 -1311 322 -216 593 -282 893 -217 92 19
+254 99 332 162 300 246 425 776 282 1203 -27 83 -96 221 -153 306 -313 471
+-1005 822 -1521 771z M9490 6200 c-78 -27 -110 -67 -110 -140 0 -97 71 -183
+204 -246 126 -60 228 -43 301 52 105 138 46 313 -115 344 -86 16 -218 12 -280
+-10z M22094 5690 c-273 -34 -439 -112 -600 -282 -130 -137 -187 -258 -188
+-398 -1 -106 28 -175 104 -251 46 -46 55 -51 82 -45 70 14 120 73 208 245 111
+216 277 340 416 311 67 -14 135 -58 175 -112 l31 -43 -5 -105 c-8 -167 -61
+-372 -237 -920 -167 -520 -220 -717 -220 -817 0 -70 8 -77 73 -70 77 8 131 39
+213 121 180 183 389 638 514 1120 167 646 111 1044 -167 1188 -37 20 -88 40
+-113 46 -67 16 -206 22 -286 12z M8430 5470 c-85 -10 -479 -92 -555 -116 -224
+-72 -366 -234 -415 -474 -55 -268 -3 -469 164 -636 144 -144 323 -225 606
+-276 49 -8 155 -13 305 -13 195 1 250 4 360 24 435 77 761 256 923 506 70 107
+70 167 -1 194 -47 18 -104 -11 -307 -160 -101 -73 -194 -119 -310 -152 -297
+-85 -651 -87 -895 -6 -122 41 -188 80 -266 160 -72 71 -109 146 -109 216 0 78
+68 166 170 218 71 36 131 53 242 70 242 36 414 180 378 315 -11 40 -58 103
+-89 119 -27 14 -122 19 -201 11z"/>
+</g>
+</svg></div>
+  <div class="hero-icons">
+    <div class="icon-row">
+      <a class="icon-link" href="https://facebook.com/OferMusic" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+      <a class="icon-link" href="https://www.tiktok.com/@ofer.marciano" target="_blank" rel="noopener" aria-label="טיקטוק"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      <a class="icon-link" href="https://www.instagram.com/ofermarciano" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+      <a class="icon-link" href="https://www.youtube.com/@OferMarciano" target="_blank" rel="noopener" aria-label="יוטיוב"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a class="icon-link" href="https://music.apple.com/il/artist/ofer-marciano/1840138589" target="_blank" rel="noopener" aria-label="אפל מיוזיק"><svg viewBox="0 0 24 24"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></svg></a>
+      <a class="icon-link" href="https://open.spotify.com/artist/6phejy5FfONBTxlSwClWrh" target="_blank" rel="noopener" aria-label="ספוטיפיי"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<div class="release" id="music">
+  <div class="release-title-row">
+    <h3 id="release-song-title">במדורות מלחמה</h3>
+    <span class="platforms-note">להאזנה בפלטפורמות השונות</span>
+  </div>
+  <div class="platforms">
+    <a class="chip" id="chip-spotify" href="https://open.spotify.com/album/1vKOlACUkSDvbPGd7kVUnk" target="_blank" rel="noopener">Spotify</a>
+    <a class="chip" id="chip-apple" href="https://music.apple.com/us/album/במדורות-מלחמה-single/6807956077?uo=4&app=itunes" target="_blank" rel="noopener">Apple Music</a>
+    <a class="chip" id="chip-youtube" href="https://music.youtube.com/watch?v=rEmPgefqf3k" target="_blank" rel="noopener">YouTube Music</a>
+  </div>
+</div>
+
+<section id="music-full">
+  <img class="music-bg"
+    src="assets/img/music-bg-1400.jpg"
+    srcset="assets/img/music-bg-640.jpg 640w, assets/img/music-bg-1400.jpg 1400w"
+    sizes="100vw"
+    alt="שדה חיטה יבש">
+  <div class="music-bg-overlay"></div>
+  <h2 class="section-title">מוזיקה</h2>
+  <div class="song-grid">
+    <div class="song-card">
+      <div class="song-embed"><iframe src="https://www.youtube.com/embed/IUq18P5DbL4" title="במדורות מלחמה" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><a class="song-embed-link" href="https://youtu.be/IUq18P5DbL4" target="_blank" rel="noopener">▶ צפו ביוטיוב</a></div>
+      <h3>במדורות מלחמה</h3>
+      <div class="song-links">
+        <a class="chip" href="https://open.spotify.com/album/1vKOlACUkSDvbPGd7kVUnk" target="_blank" rel="noopener">Spotify</a>
+        <a class="chip" href="https://music.apple.com/us/album/במדורות-מלחמה-single/6807956077?uo=4&app=itunes" target="_blank" rel="noopener">Apple Music</a>
+        <a class="chip" href="https://music.youtube.com/watch?v=rEmPgefqf3k" target="_blank" rel="noopener">YouTube Music</a>
+      </div>
+    </div>
+    <div class="song-card">
+      <div class="song-embed"><iframe src="https://www.youtube.com/embed/F1LscAaW6u4" title="יום השביעי" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><a class="song-embed-link" href="https://youtu.be/F1LscAaW6u4" target="_blank" rel="noopener">▶ צפו ביוטיוב</a></div>
+      <h3>יום השביעי</h3>
+      <div class="song-links">
+        <a class="chip" href="https://open.spotify.com/track/1NKPFK5VvRyzatXQDqHWpZ" target="_blank" rel="noopener">Spotify</a>
+        <a class="chip" href="https://music.apple.com/il/album/יום-השביעי-single/1840138974" target="_blank" rel="noopener">Apple Music</a>
+        <a class="chip" href="https://music.youtube.com/watch?v=gH3Xvxph_IY" target="_blank" rel="noopener">YouTube Music</a>
+      </div>
+    </div>
+    <div class="song-card">
+      <div class="song-embed"><iframe src="https://www.youtube.com/embed/ZfMg-XvMceU" title="תוכנית עבודה" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><a class="song-embed-link" href="https://youtu.be/ZfMg-XvMceU" target="_blank" rel="noopener">▶ צפו ביוטיוב</a></div>
+      <h3>תוכנית עבודה</h3>
+      <div class="song-links">
+        <a class="chip" href="https://open.spotify.com/track/7yhqlwJyR8cB8blgwEqat9" target="_blank" rel="noopener">Spotify</a>
+        <a class="chip" href="https://music.apple.com/us/album/תוכנית-עבודה/1851429148?i=1851429149&uo=4" target="_blank" rel="noopener">Apple Music</a>
+        <a class="chip" href="https://music.youtube.com/watch?v=AAg-I8RvZ70" target="_blank" rel="noopener">YouTube Music</a>
+      </div>
+    </div>
+    <div class="song-card">
+      <div class="song-embed"><iframe src="https://www.youtube.com/embed/2GZDE_NnIg8" title="טוב יותר" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><a class="song-embed-link" href="https://youtu.be/2GZDE_NnIg8" target="_blank" rel="noopener">▶ צפו ביוטיוב</a></div>
+      <h3>טוב יותר</h3>
+      <div class="song-links">
+        <a class="chip" href="https://open.spotify.com/track/2DboERcIDX4vy8bGWtFwJY" target="_blank" rel="noopener">Spotify</a>
+        <a class="chip" href="https://music.apple.com/us/album/tov-yoter/1866546876?i=1866546877&app=itunes" target="_blank" rel="noopener">Apple Music</a>
+        <a class="chip" href="https://music.youtube.com/playlist?list=OLAK5uy_lROrP41v8gbdA_dY3yHFU7WwdwtzBjBYI" target="_blank" rel="noopener">YouTube Music</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <img class="about-bg"
+    src="assets/img/about-1200.jpg"
+    srcset="assets/img/about-640.jpg 640w, assets/img/about-1200.jpg 1200w, assets/img/about-2400.jpg 2400w"
+    sizes="100vw"
+    alt="עופר מרסיאנו ליד קיר חימר">
+  <div class="about-card">
+    <h2>תוכנית עבודה להגשמת חלום</h2>
+    <p class="pull">ואין מה להמתין, תתחיל עם זה היום</p>
+    <p>קוראים לי עופר. אני מוזיקאי יוצר, אבא לארבעה ילדים, ועובד כמנהל פרויקטים בחברת מערכות מידע. כבר בתיכון היה לי ברור שמוזיקה היא הייעוד שלי - כתיבה, ביצוע, הופעות והקשר עם הקהל.</p>
+    <p>המציאות הכתיבה אחרת ממה שתכננתי, ומצאתי את עצמי שם במודע את המוזיקה בצד ובונה קריירה. אלא שבשנים האחרונות הבנתי שהמוזיקה מעולם לא באמת הלכה לשום מקום - היא המשיכה לבעבע מבפנים, ואני לא רוצה להמשיך להתעלם ממנה.</p>
+    <p>בשיחה עם אשתי בסלון היא אמרה לי: אם אתה רוצה להגשים את החלום, אתה צריך לבנות תוכנית עבודה. ואם אתה רוצה להתחיל לעשות משהו עם המוזיקה, אתה צריך לפנות לזה זמן.</p>
+    <p>אז פיניתי זמן. הורדתי את אחוזי המשרה ויצאתי למסע מוזיקלי, שהתחיל בלי הגדרה ברורה ובלי לדעת בדיוק לאן הוא יוביל.</p>
+    <p>בהתחלה כל מה שרציתי היה פשוט לחזור לנגן, לשיר ולהתאהב במוזיקה מחדש. אבל ככל שהתקדמתי, התחילו להגיע גם שירים חדשים - שירים שנולדו מתוך המסע הזה, מתוך החיים ומתוך הדברים שפגשתי בדרך.</p>
+    <p>אתם בטח מכירים את זה. הלחץ של היומיום, הניסיון להתקדם בקריירה, לגדל ילדים, ובאיזשהו מקום באמצע, לא לוותר על משהו שחשוב לכם להגשים. לא משנה מה החלום שלכם. גדול או קטן, ישן או חדש.</p>
+    <p>היום אני עובד על השלמת אלבום הבכורה שלי, ״תוכנית עבודה״.</p>
+    <p>אשמח שתצטרפו למסע שלי.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <span class="logo-mark logo-mark--footer" role="img" aria-label="עופר מרסיאנו"><svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ viewBox="0 0 3172.000000 851.000000"
+ preserveAspectRatio="xMidYMid meet">
+<g transform="translate(0.000000,851.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M29344 8498 c-53 -25 -84 -136 -84 -303 l0 -102 93 -81 c108 -92 225
+-228 310 -357 72 -110 197 -362 197 -396 0 -33 -23 -53 -145 -124 -438 -256
+-881 -609 -1157 -923 -574 -652 -795 -1343 -653 -2047 149 -740 739 -1368
+1400 -1490 126 -24 367 -16 480 15 176 48 326 138 465 279 277 279 441 690
+515 1291 23 182 31 727 16 972 -34 515 -124 1113 -257 1692 -19 83 -34 161
+-34 176 0 32 19 60 89 133 162 168 445 319 999 532 73 28 126 54 132 65 16 31
+11 59 -15 85 -23 24 -30 25 -147 25 -177 0 -206 -9 -703 -220 -402 -171 -512
+-208 -550 -187 -13 7 -50 53 -83 102 -163 243 -648 798 -742 849 -50 27 -90
+32 -126 14z m696 -1683 c41 -21 65 -68 93 -180 142 -568 223 -1474 187 -2085
+-45 -756 -216 -1208 -519 -1374 -165 -89 -403 -73 -648 44 -199 95 -317 175
+-447 306 -236 238 -358 558 -358 939 1 226 33 415 113 663 123 377 351 765
+613 1040 102 107 371 354 486 445 224 179 389 249 480 202z M18740 8178 c-82
+-42 -62 12 -350 -943 -476 -1578 -673 -2155 -880 -2580 -118 -242 -197 -353
+-280 -390 -35 -16 -46 -16 -81 -6 -123 37 -193 178 -258 519 -28 146 -135 519
+-202 703 -109 301 -226 519 -307 574 -53 36 -102 34 -142 -6 -44 -44 -63 -87
+-124 -272 -129 -391 -264 -676 -462 -979 -133 -201 -277 -377 -399 -487 -33
+-29 -68 -65 -77 -80 -54 -81 25 -201 143 -217 105 -14 202 50 435 287 170 174
+230 248 361 439 108 159 154 215 195 236 27 14 32 14 54 0 50 -33 85 -144 124
+-384 62 -394 233 -729 420 -828 51 -27 64 -29 160 -29 90 0 114 4 166 26 209
+88 466 350 707 719 510 784 975 2023 1087 2897 38 295 35 603 -6 702 -19 46
+-60 90 -101 107 -50 22 -132 18 -183 -8z M7535 8120 c-412 -63 -699 -377 -794
+-871 -61 -318 -91 -762 -91 -1369 0 -635 40 -1394 95 -1824 18 -133 40 -175
+109 -201 84 -32 163 -9 212 63 74 108 89 613 49 1587 -25 594 -18 1173 16
+1429 35 267 197 549 373 651 23 13 73 34 111 47 106 35 308 33 500 -6 83 -16
+190 -30 262 -33 l122 -6 7 28 c11 45 -14 129 -56 188 -147 204 -607 364 -915
+317z M24661 8084 c-163 -44 -281 -170 -281 -302 0 -81 36 -135 112 -167 54
+-22 198 -19 320 6 150 31 200 16 304 -93 453 -472 669 -1831 459 -2885 -62
+-309 -158 -556 -294 -755 -166 -243 -357 -421 -554 -513 -197 -93 -388 -88
+-562 15 -58 35 -225 191 -225 212 0 5 44 54 98 107 240 238 507 634 667 991
+254 565 300 1039 134 1377 -76 154 -196 269 -329 315 -56 20 -84 23 -205 23
+-121 -1 -154 -5 -238 -28 -305 -84 -631 -279 -858 -513 -164 -170 -260 -354
+-315 -604 -16 -70 -19 -126 -19 -315 1 -210 3 -241 28 -355 77 -365 226 -687
+471 -1025 7 -9 -15 -51 -72 -139 l-81 -125 26 -21 c35 -27 68 -25 158 11 112
+44 149 42 244 -17 275 -171 332 -202 431 -237 361 -127 589 -133 814 -20 152
+76 391 263 529 414 265 288 470 682 580 1114 88 342 117 581 124 997 9 543
+-26 853 -142 1253 -135 465 -372 882 -612 1077 -193 157 -352 219 -561 217
+-53 0 -121 -7 -151 -15z m-169 -2140 c57 -19 123 -74 149 -125 25 -50 38 -152
+39 -299 0 -210 -32 -378 -111 -575 -81 -201 -351 -645 -469 -769 -116 -121
+-269 -243 -327 -261 -18 -5 -34 4 -79 47 -152 143 -289 380 -343 593 -70 278
+-43 476 99 724 218 381 533 635 845 684 48 8 148 -2 197 -19z M27952 7295
+c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
+7 c162 37 322 290 494 779 73 207 136 412 310 1015 258 894 346 1158 479 1436
+97 200 150 275 334 474 146 157 177 251 112 335 -29 40 -43 41 -143 20z M5505
+7065 c-155 -55 -196 -339 -129 -910 8 -71 37 -285 64 -475 68 -480 74 -557 60
+-737 -31 -403 -71 -706 -135 -1030 -355 -1773 -1268 -3096 -2335 -3387 -301
+-82 -633 -77 -944 14 -564 164 -1110 598 -1643 1305 -95 126 -327 468 -411
+606 l-32 54 6 -40 c83 -535 375 -1087 816 -1541 461 -474 1036 -793 1613 -895
+188 -33 516 -34 690 -1 237 45 465 137 666 270 124 82 294 226 364 309 28 32
+133 143 235 248 301 309 505 569 697 890 465 775 730 1654 830 2750 24 273 25
+1036 0 1325 -32 374 -88 776 -155 1110 l-17 85 -55 27 c-70 34 -133 42 -185
+23z M3875 6825 c-49 -17 -75 -49 -120 -141 -76 -156 -105 -366 -85 -629 18
+-250 54 -450 170 -960 103 -451 129 -589 145 -780 8 -90 25 -127 71 -156 63
+-38 170 -13 206 49 29 50 43 178 42 402 -1 246 -8 314 -89 780 -75 435 -85
+525 -85 790 0 467 -46 634 -180 654 -20 3 -53 -1 -75 -9z M13380 6824 c-61
+-12 -162 -50 -250 -95 -203 -104 -276 -216 -199 -304 64 -73 109 -80 264 -39
+129 34 312 38 420 10 452 -118 771 -618 827 -1299 15 -179 1 -390 -36 -569
+-25 -117 -24 -145 3 -196 19 -36 74 -62 132 -62 51 0 55 2 103 53 159 166 247
+519 217 867 -59 659 -423 1283 -894 1531 -147 76 -244 101 -417 104 -80 2
+-156 1 -170 -1z M11175 6309 c-201 -19 -328 -119 -355 -280 -13 -76 -9 -119
+15 -156 24 -35 91 -31 190 12 44 19 94 35 112 35 104 0 346 -78 543 -176 436
+-217 718 -510 801 -832 72 -282 -86 -550 -381 -647 -160 -54 -380 2 -613 154
+-100 66 -245 206 -304 294 -115 174 -157 372 -117 565 19 95 37 136 103 236
+28 44 54 90 57 103 24 94 -90 131 -296 98 -148 -24 -180 -14 -252 73 -18 22
+-28 45 -28 67 0 28 9 41 61 86 l62 53 -57 52 c-110 100 -275 160 -361 132 -36
+-12 -44 -21 -77 -88 -20 -41 -37 -80 -37 -87 -1 -6 85 -118 190 -248 l191
+-237 -12 -123 c-48 -505 206 -960 732 -1311 322 -216 593 -282 893 -217 92 19
+254 99 332 162 300 246 425 776 282 1203 -27 83 -96 221 -153 306 -313 471
+-1005 822 -1521 771z M9490 6200 c-78 -27 -110 -67 -110 -140 0 -97 71 -183
+204 -246 126 -60 228 -43 301 52 105 138 46 313 -115 344 -86 16 -218 12 -280
+-10z M22094 5690 c-273 -34 -439 -112 -600 -282 -130 -137 -187 -258 -188
+-398 -1 -106 28 -175 104 -251 46 -46 55 -51 82 -45 70 14 120 73 208 245 111
+216 277 340 416 311 67 -14 135 -58 175 -112 l31 -43 -5 -105 c-8 -167 -61
+-372 -237 -920 -167 -520 -220 -717 -220 -817 0 -70 8 -77 73 -70 77 8 131 39
+213 121 180 183 389 638 514 1120 167 646 111 1044 -167 1188 -37 20 -88 40
+-113 46 -67 16 -206 22 -286 12z M8430 5470 c-85 -10 -479 -92 -555 -116 -224
+-72 -366 -234 -415 -474 -55 -268 -3 -469 164 -636 144 -144 323 -225 606
+-276 49 -8 155 -13 305 -13 195 1 250 4 360 24 435 77 761 256 923 506 70 107
+70 167 -1 194 -47 18 -104 -11 -307 -160 -101 -73 -194 -119 -310 -152 -297
+-85 -651 -87 -895 -6 -122 41 -188 80 -266 160 -72 71 -109 146 -109 216 0 78
+68 166 170 218 71 36 131 53 242 70 242 36 414 180 378 315 -11 40 -58 103
+-89 119 -27 14 -122 19 -201 11z"/>
+</g>
+</svg></span>
+  <div class="contact-row">
+    <a href="mailto:ofermarcianomusic@gmail.com">ofermarcianomusic@gmail.com</a>
+    <a href="https://instagram.com/ofermarciano">instagram.com/ofermarciano</a>
+    <a href="accessibility.html">הצהרת נגישות</a>
+    <a href="privacy.html">מדיניות פרטיות</a>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner">
+  <p>האתר אינו משתמש בעוגיות הכרחיות. בהסכמה, ייטענו עוגיות שיווק ואנליטיקה של צד שלישי (Meta Pixel) למדידת ביצועי פרסום באינסטגרם/פייסבוק. ניתן לאשר או לדחות - האתר יעבוד באותה צורה בשני המקרים. פרטים מלאים ב<a href="privacy.html">מדיניות הפרטיות</a>.</p>
+  <div class="cookie-actions">
+    <button id="cookieAccept">אישור</button>
+    <button id="cookieDecline">דחייה</button>
+  </div>
+</div>
+
+<button class="a11y-toggle" id="a11yToggle" aria-label="תפריט נגישות" aria-expanded="false">א</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="אפשרויות נגישות">
+  <div class="a11y-row">
+    <button id="a11yFontMinus" aria-label="הקטן טקסט">א-</button>
+    <button id="a11yFontPlus" aria-label="הגדל טקסט">א+</button>
+  </div>
+  <button id="a11yContrast" aria-pressed="false">ניגודיות גבוהה</button>
+  <button id="a11yMotion" aria-pressed="false">עצירת אנימציות</button>
+  <button id="a11yReset">איפוס</button>
+</div>
+
+<script>
+(function(){
+  var songs = [
+    { title: "במדורות מלחמה", spotify: "https://open.spotify.com/album/1vKOlACUkSDvbPGd7kVUnk", apple: "https://music.apple.com/us/album/במדורות-מלחמה-single/6807956077?uo=4&app=itunes", youtube: "https://music.youtube.com/watch?v=rEmPgefqf3k" },
+    { title: "יום השביעי", spotify: "https://open.spotify.com/track/1NKPFK5VvRyzatXQDqHWpZ", apple: "https://music.apple.com/il/album/יום-השביעי-single/1840138974", youtube: "https://music.youtube.com/watch?v=gH3Xvxph_IY" },
+    { title: "טוב יותר", spotify: "https://open.spotify.com/track/2DboERcIDX4vy8bGWtFwJY", apple: "https://music.apple.com/us/album/tov-yoter/1866546876?i=1866546877&app=itunes", youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lROrP41v8gbdA_dY3yHFU7WwdwtzBjBYI" },
+    { title: "תוכנית עבודה", spotify: "https://open.spotify.com/track/7yhqlwJyR8cB8blgwEqat9", apple: "https://music.apple.com/us/album/תוכנית-עבודה/1851429148?i=1851429149&uo=4", youtube: "https://music.youtube.com/watch?v=AAg-I8RvZ70" }
+  ];
+  var titleEl = document.getElementById('release-song-title');
+  var spotifyEl = document.getElementById('chip-spotify');
+  var appleEl = document.getElementById('chip-apple');
+  var youtubeEl = document.getElementById('chip-youtube');
+
+  function apply(song){
+    titleEl.textContent = song.title;
+    if (spotifyEl) spotifyEl.href = song.spotify;
+    if (appleEl) appleEl.href = song.apple;
+    if (youtubeEl) youtubeEl.href = song.youtube;
+  }
+
+  var current = songs[Math.floor(Math.random() * songs.length)];
+  apply(current);
+
+  setInterval(function(){
+    var next;
+    do { next = songs[Math.floor(Math.random() * songs.length)]; } while (next === current && songs.length > 1);
+    current = next;
+    titleEl.classList.add('fade-out');
+    setTimeout(function(){
+      apply(current);
+      titleEl.classList.remove('fade-out');
+    }, 280);
+  }, 10000);
+})();
+</script>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var scale = 1;
+  var toggle = document.getElementById('a11yToggle');
+  var panel = document.getElementById('a11yPanel');
+  toggle.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  function setScale(s){
+    scale = Math.min(1.5, Math.max(0.85, s));
+    root.style.setProperty('--a11y-scale', scale);
+  }
+  document.getElementById('a11yFontPlus').addEventListener('click', function(){ setScale(scale + 0.1); });
+  document.getElementById('a11yFontMinus').addEventListener('click', function(){ setScale(scale - 0.1); });
+  document.getElementById('a11yContrast').addEventListener('click', function(){
+    var on = document.body.classList.toggle('a11y-contrast');
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.getElementById('a11yMotion').addEventListener('click', function(){
+    var on = document.body.classList.toggle('a11y-no-motion');
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.getElementById('a11yReset').addEventListener('click', function(){
+    setScale(1);
+    document.body.classList.remove('a11y-contrast', 'a11y-no-motion');
+    document.getElementById('a11yContrast').setAttribute('aria-pressed','false');
+    document.getElementById('a11yMotion').setAttribute('aria-pressed','false');
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var KEY = 'cookie_consent';
+  var banner = document.getElementById('cookieBanner');
+  var stored = localStorage.getItem(KEY);
+
+  function loadPixel(){
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1719097572095370');
+    fbq('track', 'PageView');
+  }
+
+  if (stored === 'accepted') loadPixel();
+  else if (stored !== 'declined') { banner.classList.add('show'); document.body.classList.add('cookie-open'); }
+
+  document.getElementById('cookieAccept').addEventListener('click', function(){
+    localStorage.setItem(KEY, 'accepted');
+    banner.classList.remove('show');
+    document.body.classList.remove('cookie-open');
+    loadPixel();
+  });
+  document.getElementById('cookieDecline').addEventListener('click', function(){
+    localStorage.setItem(KEY, 'declined');
+    banner.classList.remove('show');
+    document.body.classList.remove('cookie-open');
+  });
+})();
+</script>
 </body>
 </html>
