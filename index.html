@@ -196,6 +196,11 @@
   .contact-row a{ text-decoration:none; }
   .contact-row a:hover{ color: var(--accent-text); }
   .note{ font-size: .8rem; color: var(--text-muted); opacity:.75; max-width: 46ch; text-align:center; }
+  .note-row{
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    width:100%; max-width: 640px;
+    font-size: .8rem; color: var(--text-muted); opacity:.75;
+  }
 
   @media (max-width: 760px){
     nav ul{ gap: 14px; font-size: .85rem; }
@@ -655,8 +660,10 @@ c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
     <a href="accessibility.html">הצהרת נגישות</a>
     <a href="privacy.html">מדיניות פרטיות</a>
   </div>
-  <p class="note">צילום: דור סבג, עיצוב: יעל משה</p>
-  <p class="note">© 2026 עופר מרסיאנו</p>
+  <div class="note-row">
+    <span>צילום: דור סבג, עיצוב: יעל משה</span>
+    <span>© 2026 עופר מרסיאנו</span>
+  </div>
 </footer>
 
 <div class="cookie-banner" id="cookieBanner">
