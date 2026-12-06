@@ -210,6 +210,7 @@
   }
   .nl-consent input{ width:18px; height:18px; flex-shrink:0; }
   .nl-error{ color:#b23b3b; font-size:.85rem; margin:0; }
+  .nl-honeypot{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
   .nl-thanks{ font-size:1.05rem; color: var(--accent-text); font-weight:600; }
 
   /* FOOTER */
@@ -592,6 +593,7 @@ c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
     <h2>הישארו מעודכנים</h2>
     <p>עדכונים על שירים חדשים והופעות, ישר למייל - בלי ספאם.</p>
     <form id="newsletterForm" novalidate>
+      <input type="text" name="company" id="nlHoneypot" class="nl-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="email" name="email" id="nlEmail" placeholder="האימייל שלך" required>
       <label class="nl-consent">
         <input type="checkbox" name="consent" id="nlConsent" required>
@@ -842,6 +844,14 @@ c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
     ev.preventDefault();
     var email = document.getElementById('nlEmail').value.trim();
     var consent = document.getElementById('nlConsent').checked;
+    var honeypot = document.getElementById('nlHoneypot').value;
+
+    if (honeypot) {
+      // bot filled the hidden field - pretend success, submit nothing
+      form.hidden = true;
+      thanksEl.hidden = false;
+      return;
+    }
 
     if (!email || email.length > 254 || !EMAIL_PATTERN.test(email) || !consent) {
       errorEl.textContent = 'צריך למלא מייל תקין ולסמן הסכמה.';

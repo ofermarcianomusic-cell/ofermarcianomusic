@@ -8,6 +8,15 @@ function doPost(e) {
   var email = (e.parameter.email || '').trim();
   var consent = e.parameter.consent === 'yes';
   var source = (e.parameter.source || '').slice(0, 100);
+  var honeypot = e.parameter.company || '';
+
+  // Bot filled the hidden field the real form never shows - silently accept
+  // without writing anything, in case someone bypasses the page's own JS check.
+  if (honeypot) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 
   if (!email || email.length > 254 || !EMAIL_PATTERN.test(email) || !consent) {
     return ContentService
