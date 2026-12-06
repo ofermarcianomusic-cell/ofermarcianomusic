@@ -593,7 +593,7 @@ c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
     <h2>הישארו מעודכנים</h2>
     <p>עדכונים על שירים חדשים והופעות, ישר למייל - בלי ספאם.</p>
     <form id="newsletterForm" novalidate>
-      <input type="text" name="company" id="nlHoneypot" class="nl-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="nl_x7f2" id="nlHoneypot" class="nl-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="email" name="email" id="nlEmail" placeholder="האימייל שלך" required>
       <label class="nl-consent">
         <input type="checkbox" name="consent" id="nlConsent" required>
@@ -846,13 +846,6 @@ c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
     var consent = document.getElementById('nlConsent').checked;
     var honeypot = document.getElementById('nlHoneypot').value;
 
-    if (honeypot) {
-      // bot filled the hidden field - pretend success, submit nothing
-      form.hidden = true;
-      thanksEl.hidden = false;
-      return;
-    }
-
     if (!email || email.length > 254 || !EMAIL_PATTERN.test(email) || !consent) {
       errorEl.textContent = 'צריך למלא מייל תקין ולסמן הסכמה.';
       errorEl.hidden = false;
@@ -868,7 +861,8 @@ c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
     var body = new URLSearchParams({
       email: email,
       consent: 'yes',
-      source: 'ofermarciano.com'
+      source: 'ofermarciano.com',
+      nl_x7f2: honeypot
     });
 
     fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: body })

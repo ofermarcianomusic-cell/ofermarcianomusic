@@ -8,7 +8,7 @@ function doPost(e) {
   var email = (e.parameter.email || '').trim();
   var consent = e.parameter.consent === 'yes';
   var source = (e.parameter.source || '').slice(0, 100);
-  var honeypot = e.parameter.company || '';
+  var honeypot = e.parameter.nl_x7f2 || '';
 
   // Bot filled the hidden field the real form never shows - silently accept
   // without writing anything, in case someone bypasses the page's own JS check.
