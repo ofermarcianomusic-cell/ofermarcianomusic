@@ -831,6 +831,9 @@ c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
 (function(){
   // TODO: replace with the real Google Apps Script Web App URL once deployed
   var ENDPOINT = "REPLACE_WITH_APPS_SCRIPT_URL";
+  var ENDPOINT_PATTERN = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/;
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
   var form = document.getElementById('newsletterForm');
   var errorEl = document.getElementById('nlError');
   var thanksEl = document.getElementById('nlThanks');
@@ -840,7 +843,13 @@ c-401 -87 -792 -663 -1122 -1652 -243 -729 -444 -1689 -485 -2311 l-7 -103 28
     var email = document.getElementById('nlEmail').value.trim();
     var consent = document.getElementById('nlConsent').checked;
 
-    if (!email || !consent) {
+    if (!email || email.length > 254 || !EMAIL_PATTERN.test(email) || !consent) {
+      errorEl.textContent = 'צריך למלא מייל תקין ולסמן הסכמה.';
+      errorEl.hidden = false;
+      return;
+    }
+    if (!ENDPOINT_PATTERN.test(ENDPOINT)) {
+      errorEl.textContent = 'ההרשמה עדיין לא מחוברת, נסו שוב מאוחר יותר.';
       errorEl.hidden = false;
       return;
     }
